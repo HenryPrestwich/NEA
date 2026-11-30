@@ -25,6 +25,7 @@ namespace mono.Entities
         {
             Vector2 translation = CalcMove();
             
+            
             if (Collides(translation, map) == false)
             {
                 this.Position += translation;
@@ -48,11 +49,11 @@ namespace mono.Entities
 
 
             updateRect(map);
-            if (this.CurrentNode.TileType == TileType.water)
+            if (this.SurroundingNodes[0].TileType == TileType.water)
             {
                 Effects[CharacterEffect.Slow] = true;
             }
-            if (this.CurrentNode.TileType == TileType.floor)
+            if (this.SurroundingNodes[0].TileType == TileType.floor)
             {
                 Effects[CharacterEffect.Slow] = false;
             }
@@ -118,13 +119,8 @@ namespace mono.Entities
                 return true;
             }
 
-            List<Node> nodes = new List<Node>();
-            Node n = CM.Player.CurrentNode;
-            nodes.Add(n);
-            foreach (Node a in n.Neigbour)
-            {
-                nodes.Add(a);
-            }
+            
+            
             foreach (Enemy E in CM.EnemyList)
             {
                 if (E.Rectangle.Intersects(R))
@@ -132,13 +128,12 @@ namespace mono.Entities
                     return true;
                 }
             }
-            foreach (Node a in nodes)
+            foreach (Node a in SurroundingNodes)
             {
                 if (R.Intersects(a.Rectangle) && a.TileType == TileType.wall)
                 {
                     return true;
                 }
-
             }
 
             return false;

@@ -75,7 +75,7 @@ namespace mono.Entities
         public Vector2 Size { get; set; }
         public Vector2 Centre { get; set; }
         public Rectangle Rectangle { get; set; }
-        public Node CurrentNode { get; set; }
+        public List<Node> SurroundingNodes { get; set; }
 
         private int speed;
         public int Speed 
@@ -114,6 +114,8 @@ namespace mono.Entities
 
             AttackCooldown = data.AttackSpeed;
 
+            this.SurroundingNodes = new List<Node>();
+
             this.Texture = TM.GetTexture(data.Texture);
             this.Centre = new Vector2(Texture.Width / 2, Texture.Height / 2);
             this.Size = new Vector2(Texture.Width, Texture.Height);
@@ -134,7 +136,10 @@ namespace mono.Entities
         {
             Rectangle rect = RectCalc(this.Position, this.Size);
             this.Rectangle = rect;
-            this.CurrentNode = map.Grid[(int)Position.X / 32, (int)Position.Y / 32];
+            this.SurroundingNodes.Clear();
+            Node n = map.Grid[(int)Position.X / 32, (int)Position.Y / 32];
+            this.SurroundingNodes.Add(n);
+            SurroundingNodes.AddRange(n.Neigbour);
         }
 
         public static Rectangle RectCalc(Vector2 position, Vector2 size)
