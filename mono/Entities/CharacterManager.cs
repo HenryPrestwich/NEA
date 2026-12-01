@@ -144,8 +144,10 @@ namespace mono.Entities
 
         public static Rectangle RectCalc(Vector2 position, Vector2 size)
         {
-            Rectangle rect = new Rectangle(Convert.ToInt32(position.X - size.X / 2), Convert.ToInt32(position.Y - size.Y / 2), Convert.ToInt32(size.X), Convert.ToInt32(size.Y));
+            Rectangle rect = new Rectangle((int)Math.Ceiling(position.X - size.X / 2), (int)Math.Ceiling(position.Y - size.Y / 2), (int)Math.Ceiling(size.X), (int)Math.Ceiling(size.Y));
             return rect;
+
+           
         }
 
         public abstract void Move(Map map);
