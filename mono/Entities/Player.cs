@@ -7,7 +7,6 @@ namespace mono.Entities
     public class Player : Character
     {
         public double DashCool { get; set; }
-        public string PlayerType { get; set; }
         public bool Dead { get; private set; } = false;
 
         public Player(Vector2 position, CharacterData data, Map map) :
