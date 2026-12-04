@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
-using System.Collections.Generic;
+using System;
 
 namespace mono.Entities
 {
@@ -23,8 +23,8 @@ namespace mono.Entities
         public override void Move(Map map)
         {
             Vector2 translation = CalcMove();
-            
-            
+
+
             if (Collides(translation, map) == false)
             {
                 this.Position += translation;
@@ -118,8 +118,8 @@ namespace mono.Entities
                 return true;
             }
 
-            
-            
+
+
             foreach (Enemy E in CM.EnemyList)
             {
                 if (E.Rectangle.Intersects(R))
@@ -127,13 +127,20 @@ namespace mono.Entities
                     return true;
                 }
             }
-            foreach (Node a in SurroundingNodes)
+
+            for (int i = Convert.ToInt32((CM.Player.Position.X / 32) - 3); i <= CM.Player.Position.X / 32 + 3; i++)
             {
-                if (R.Intersects(a.Rectangle) && a.TileType == TileType.wall)
+                for (int j = Convert.ToInt32((CM.Player.Position.Y / 32) - 3); j <= CM.Player.Position.Y / 32 + 3; j++)
                 {
-                    return true;
+                    Node a = map.Grid[i, j];
+                    if (R.Intersects(a.Rectangle) && a.TileType == TileType.wall)
+                    {
+                        return true;
+                    }
                 }
             }
+
+
 
             return false;
         }
