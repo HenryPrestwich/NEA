@@ -36,12 +36,12 @@ namespace mono.Entities
                 case EnemyState.CHASE:
                     if (path != null && path.Count < Range)
                     {
-                        this.state = EnemyState.ATTACK;
+                        //this.state = EnemyState.ATTACK;
                     }
                     break;
                 case EnemyState.ATTACK:
-                    
-                        break;
+
+                    break;
 
             }
 
@@ -57,38 +57,32 @@ namespace mono.Entities
         {
             if (path != null && path.Count > 0 && state == EnemyState.CHASE)
             {
+
                 Node next = path.Peek();
-
-                Vector2 OldLocation = Position;
-                Vector2 NewLocation = Position + CalcMove(next.Position);
+                Vector2 translation = CalcMove(next.Position);
 
 
-                Rectangle ERect = RectCalc(NewLocation, Size);
-
-                bool collides = false;
-
-                foreach (Enemy e in CM.EnemyList)
+                if (Collides(translation, map) == false)
                 {
-                    if (ERect.Intersects(e.Rectangle) && this != e)
+                    this.Position += translation;
+                }
+                else
+                {
+
+                    if (Collides(new Vector2(translation.X, 0), map) == false)
                     {
-                        collides = true; break;
+                        this.Position += new Vector2(translation.X, 0);
                     }
+                    else if (Collides(new Vector2(0, translation.Y), map) == false)
+                    {
+                        this.Position += new Vector2(0, translation.Y);
+                    }
+
                 }
 
-                if (!ERect.Intersects(CM.Player.Rectangle) && collides == false)
-                {
-                    Vector2 distanceV = next.Position - this.Position;
-                    double distanceD = Math.Sqrt(Math.Pow(distanceV.X, 2) + Math.Pow(distanceV.Y, 2));
-                    if (distanceD < this.Speed)
-                    {
-                        path.Dequeue();
-                        this.Position = next.Position;
-                    }
-                    else
-                    {
-                        this.Position = NewLocation;
-                    }
-                }
+
+
+                updateRect(map);
             }
         }
         public Vector2 CalcMove(Vector2 nextPosition)
@@ -120,6 +114,45 @@ namespace mono.Entities
             return transformation;
 
 
+        }
+        public bool Collides(Vector2 translation, Map map)
+        {
+            Vector2 newPosition = this.Position + translation;
+            Rectangle R = RectCalc(newPosition, Size);
+
+            if (!map.RectanglePixel.Contains(R))
+            {
+                return true;
+            }
+
+            if (R.Intersects(CM.Player.Rectangle))
+            {
+                return true;
+            }
+
+            foreach (Enemy E in CM.EnemyList)
+            {
+                if (E.Rectangle.Intersects(R) && this != E)
+                {
+                    return true;
+                }
+            }
+
+            for (int i = Convert.ToInt32((Position.X / 32) - 3); i <= Position.X / 32 + 3; i++)
+            {
+                for (int j = Convert.ToInt32((Position.Y / 32) - 3); j <= Position.Y / 32 + 3; j++)
+                {
+                    Node a = map.Grid[i, j];
+                    if (R.Intersects(a.Rectangle) && a.TileType == TileType.wall)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+
+
+            return false;
         }
 
         public void DrawPath(SpriteBatch spriteBatch)

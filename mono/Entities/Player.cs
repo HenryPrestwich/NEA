@@ -128,9 +128,9 @@ namespace mono.Entities
                 }
             }
 
-            for (int i = Convert.ToInt32((CM.Player.Position.X / 32) - 3); i <= CM.Player.Position.X / 32 + 3; i++)
+            for (int i = Convert.ToInt32((Position.X / 32) - 3); i <= Position.X / 32 + 3; i++)
             {
-                for (int j = Convert.ToInt32((CM.Player.Position.Y / 32) - 3); j <= CM.Player.Position.Y / 32 + 3; j++)
+                for (int j = Convert.ToInt32((Position.Y / 32) - 3); j <= Position.Y / 32 + 3; j++)
                 {
                     Node a = map.Grid[i, j];
                     if (R.Intersects(a.Rectangle) && a.TileType == TileType.wall)
