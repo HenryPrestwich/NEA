@@ -440,6 +440,7 @@ namespace mono
 
         public List<Node> Neigbour { get; set; }
         public TileType TileType { get; set; }
+        public SpawnType SpawnType { get; set; }
 
         public Texture2D Texture { get; private set; }
 
@@ -479,6 +480,13 @@ namespace mono
         wall = 0,
         floor,
         water
+    }
+    public enum SpawnType
+    {
+        none = 0,
+        chest,
+        enemy,
+        boss
     }
 
     public class Room
