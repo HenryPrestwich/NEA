@@ -178,6 +178,7 @@ namespace mono
             foreach (Node n in Grid)
             {
                 n.SetTexture();
+                n.Spawn(this);
             }
         }
         private List<Connection> GenerateConnections()
@@ -443,6 +444,7 @@ namespace mono
         public SpawnType SpawnType { get; set; }
 
         public Texture2D Texture { get; private set; }
+        Random rand;
 
         public Node(int x, int y)
         {
@@ -454,7 +456,18 @@ namespace mono
             this.Rectangle = new Rectangle(Convert.ToInt32(Position.X - Size.X / 2), Convert.ToInt32(Position.Y - Size.Y / 2), Convert.ToInt32(Size.X), Convert.ToInt32(Size.Y));
 
             this.Neigbour = new List<Node>();
-            Random rand = new Random();
+            rand = new Random();
+        }
+
+        public void Spawn(Map map)
+        {
+            switch(SpawnType)
+            {
+                case SpawnType.enemy:
+                    int type = rand.Next(0, 2);
+                    CM.CreateEnemy(this.Position, (CharacterType)type, map);
+                    break;
+            }
         }
 
         public void SetTexture()
@@ -518,7 +531,6 @@ namespace mono
             this.Centre = Rectangle.Center;
             this.CentrePixel = RectanglePixel.Center;
             this.NumOfConnections = 0;
-
         }
 
         public void DesignRoomLayout()
@@ -526,6 +538,27 @@ namespace mono
             int randPuddle = rand.Next(0, 3);
             int randStartingPoint = rand.Next(0, Nodes.Count - 1);
             CreatePuddle(Nodes[randStartingPoint], 1);
+
+            switch (Type)
+            {
+                case RoomType.Enemy:
+                    int Spawns = rand.Next(4, 7);
+                    foreach (Node node in Nodes)
+                    {
+                        while (Spawns > 0)
+                        {
+                            if (node.SpawnType == null && rand.Next(0, 20) == 0)
+                            {
+                                node.SpawnType = SpawnType.enemy;
+                                foreach (Node n in node.Neigbour)
+                                {
+                                    n.SpawnType = SpawnType.none;
+                                }
+                            }
+                        }
+                    }
+                    break;
+            }
         }
 
         public void CreatePuddle(Node n, int chance)   //expands water from random node unsing decreased chance each expansion

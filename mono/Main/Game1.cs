@@ -84,14 +84,7 @@ namespace mono.Main
 
 
 
-            for (int i = 1; i < 3; i++)
-            {
-                CM.CreateEnemy(Map.Rooms[i].CentrePixel.ToVector2(), CharacterType.Evil, Map);
-            }
-            for (int i = 1; i < 3; i++)
-            {
-                CM.CreateEnemy(Map.Rooms[i + 3].CentrePixel.ToVector2(), CharacterType.Boss, Map);
-            }
+            
 
 
 
