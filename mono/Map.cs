@@ -122,7 +122,7 @@ namespace mono
                     if (r.RectanglePixel.Contains(n.Rectangle))
                     {
                         n.TileType = TileType.floor;
-                        r.Nodes.Add(n);
+                        r.RoomNodes.Add(n);          //this seems to be the error
                     }
                 }
             }
@@ -513,14 +513,14 @@ namespace mono
         public RoomType Type { get; set; }
         public int NumOfConnections { get; set; }
 
-        public List<Node> Nodes { get; set; }
+        public List<Node> RoomNodes { get; set; }
         Random rand;
 
 
         public Room(Map Map)
         {
             rand = new Random();
-            Nodes = new List<Node>();
+            RoomNodes = new List<Node>();
 
             this.Width = rand.Next(20, 35);
             this.Height = rand.Next(20, 35);
@@ -536,14 +536,14 @@ namespace mono
         public void DesignRoomLayout()
         {
             int randPuddle = rand.Next(0, 3);
-            int randStartingPoint = rand.Next(0, Nodes.Count - 1);
-            CreatePuddle(Nodes[randStartingPoint], 1);
+            int randStartingPoint = rand.Next(0, RoomNodes.Count - 1);
+            CreatePuddle(RoomNodes[randStartingPoint], 1);
 
             switch (Type)
             {
                 case RoomType.Enemy:
-                    int Spawns = rand.Next(4, 7);
-                    foreach (Node node in Nodes)
+                    int Spawns = 1;
+                    foreach (Node node in RoomNodes)
                     {
                         while (Spawns > 0)
                         {
@@ -554,6 +554,7 @@ namespace mono
                                 {
                                     n.SpawnType = SpawnType.none;
                                 }
+                                Spawns--;
                             }
                         }
                     }
