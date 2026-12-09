@@ -39,7 +39,7 @@ namespace mono.Entities
                         if (!CostToNode.ContainsKey(n) || cost < CostToNode[n])
                         {
                             CostToNode[n] = cost;
-                            double priority = cost + Heuristic(n, Target);
+                            double priority = cost + Enemy.DistToPlayer(n, Target);
                             Border.Enqueue(n, priority);
                             CameFromNode[n] = current;
                         }
@@ -67,13 +67,6 @@ namespace mono.Entities
             return null;
         }
 
-        public static double Heuristic(Node Start, Node Target)
-        {
-            int a = Convert.ToInt32(Target.GridLocation.X - Start.GridLocation.X);
-            int b = Convert.ToInt32(Target.GridLocation.Y - Start.GridLocation.Y);
-            double C = Math.Pow(a, 2) + Math.Pow(b, 2);
-            double D = Math.Sqrt(C);
-            return D;
-        }
+        
     }
 }

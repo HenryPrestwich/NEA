@@ -28,13 +28,13 @@ namespace mono.Entities
             switch (state)
             {
                 case EnemyState.IDLE:
-                    if (path != null && path.Count < Vision)
+                    if (path != null && DistToPlayer(SurroundingNodes[0], CM.Player.SurroundingNodes[0]) < Vision)
                     {
                         this.state = EnemyState.CHASE;
                     }
                     break;
                 case EnemyState.CHASE:
-                    if (path != null && path.Count < Range)
+                    if (path != null && DistToPlayer(SurroundingNodes[0], CM.Player.SurroundingNodes[0]) < Range)
                     {
                         SetPath(map);
                         //this.state = EnemyState.ATTACK;
@@ -154,6 +154,15 @@ namespace mono.Entities
 
 
             return false;
+        }
+
+        public static double DistToPlayer(Node Start, Node Target)
+        {
+            int a = Convert.ToInt32(Target.GridLocation.X - Start.GridLocation.X);
+            int b = Convert.ToInt32(Target.GridLocation.Y - Start.GridLocation.Y);
+            double C = Math.Pow(a, 2) + Math.Pow(b, 2);
+            double D = Math.Sqrt(C);
+            return D;
         }
 
         public void DrawPath(SpriteBatch spriteBatch)
