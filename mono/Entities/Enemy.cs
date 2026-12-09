@@ -34,9 +34,9 @@ namespace mono.Entities
                     }
                     break;
                 case EnemyState.CHASE:
+                    SetPath(map);w
                     if (path != null && DistToPlayer(SurroundingNodes[0], CM.Player.SurroundingNodes[0]) < Range)
                     {
-                        SetPath(map);
                         //this.state = EnemyState.ATTACK;
                     }
                     break;
