@@ -23,7 +23,7 @@ namespace mono.Entities
             this.Vision = data.Vision;
         }
 
-        public void SetState()
+        public void SetState(Map map)
         {
             switch (state)
             {
@@ -36,6 +36,7 @@ namespace mono.Entities
                 case EnemyState.CHASE:
                     if (path != null && path.Count < Range)
                     {
+                        SetPath(map);
                         //this.state = EnemyState.ATTACK;
                     }
                     break;

@@ -41,20 +41,14 @@ namespace mono.Entities
 
         public static void UpdateCharacters(int gameClock, Map map)
         {
-            if (gameClock % 15 == 0)
-            {
-                foreach (Enemy enemy in EnemyList)
-                {
-                    enemy.SetPath(map);
-                }
-            }
+            
 
             for (int i = 0; i < EnemyList.Count; i++)
             {
                 Enemy e = EnemyList[i];
                 e.Move(map);
                 e.updateRect(map);
-                e.SetState();
+                e.SetState(map);
                 if (e.state == EnemyState.DEAD)
                 {
                     EnemyList.Remove(e);

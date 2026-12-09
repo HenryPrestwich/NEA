@@ -22,7 +22,18 @@
     "Vision": 12
   },
   {
-  "Name": "Boss",
+    "Name": "Bat",
+    "Texture": "enemy",
+    "Speed": 5,
+    "MaxHP": 50,
+    "Range": 3,
+    "Damage": 2000,
+    "AttackSpeed": 30,
+    "ProjectileSpeed": 0,
+    "Vision": 12
+  },
+  {
+    "Name": "Boss",
     "Texture": "boss",
     "Speed": 3,
     "MaxHP": 100,

@@ -542,21 +542,10 @@ namespace mono
             switch (Type)
             {
                 case RoomType.Enemy:
-                    int Spawns = 1;
-                    foreach (Node node in RoomNodes)
+                    int Spawns = rand.Next(3, 6);
+                    for(int i =  1; i < Spawns; i++)
                     {
-                        while (Spawns > 0)
-                        {
-                            if (node.SpawnType == null && rand.Next(0, 20) == 0)
-                            {
-                                node.SpawnType = SpawnType.enemy;
-                                foreach (Node n in node.Neigbour)
-                                {
-                                    n.SpawnType = SpawnType.none;
-                                }
-                                Spawns--;
-                            }
-                        }
+                        RoomNodes[RoomNodes.Count / Spawns * i].SpawnType = SpawnType.enemy;
                     }
                     break;
             }
