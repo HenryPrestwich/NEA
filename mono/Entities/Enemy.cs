@@ -12,7 +12,6 @@ namespace mono.Entities
         public int Vision { get; set; }
 
 
-
         public Queue<Node> path = new Queue<Node>();
         public Node NextNode { get; private set; }
 
@@ -28,14 +27,14 @@ namespace mono.Entities
             switch (state)
             {
                 case EnemyState.IDLE:
-                    if (path != null && DistToPlayer(SurroundingNodes[0], CM.Player.SurroundingNodes[0]) < Vision)
+                    if (path != null && DistToNode(SurroundingNodes[0], CM.Player.SurroundingNodes[0]) < Vision)
                     {
                         this.state = EnemyState.CHASE;
                     }
                     break;
                 case EnemyState.CHASE:
-                    SetPath(map);w
-                    if (path != null && DistToPlayer(SurroundingNodes[0], CM.Player.SurroundingNodes[0]) < Range)
+                    SetPath(map);
+                    if (path != null && DistToNode(SurroundingNodes[0], CM.Player.SurroundingNodes[0]) < Range)
                     {
                         //this.state = EnemyState.ATTACK;
                     }
@@ -43,25 +42,20 @@ namespace mono.Entities
                 case EnemyState.ATTACK:
 
                     break;
-
             }
-
-
         }
-
 
         public void SetPath(Map map)
         {
             path = AStar.ASTAR(this.Position, map);
         }
+
         public override void Move(Map map)
         {
             if (path != null && path.Count > 0 && state == EnemyState.CHASE)
             {
-
                 Node next = path.Peek();
                 Vector2 translation = CalcMove(next.Position);
-
 
                 if (Collides(translation, map) == false)
                 {
@@ -69,7 +63,6 @@ namespace mono.Entities
                 }
                 else
                 {
-
                     if (Collides(new Vector2(translation.X, 0), map) == false)
                     {
                         this.Position += new Vector2(translation.X, 0);
@@ -78,10 +71,7 @@ namespace mono.Entities
                     {
                         this.Position += new Vector2(0, translation.Y);
                     }
-
                 }
-
-
 
                 updateRect(map);
             }
@@ -156,7 +146,7 @@ namespace mono.Entities
             return false;
         }
 
-        public static double DistToPlayer(Node Start, Node Target)
+        public static double DistToNode(Node Start, Node Target)
         {
             int a = Convert.ToInt32(Target.GridLocation.X - Start.GridLocation.X);
             int b = Convert.ToInt32(Target.GridLocation.Y - Start.GridLocation.Y);

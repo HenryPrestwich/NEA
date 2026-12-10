@@ -39,7 +39,7 @@ namespace mono.Entities
                         if (!CostToNode.ContainsKey(n) || cost < CostToNode[n])
                         {
                             CostToNode[n] = cost;
-                            double priority = cost + Enemy.DistToPlayer(n, Target);
+                            double priority = cost + Enemy.DistToNode(n, Target);
                             Border.Enqueue(n, priority);
                             CameFromNode[n] = current;
                         }
