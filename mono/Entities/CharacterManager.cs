@@ -47,7 +47,6 @@ namespace mono.Entities
             {
                 Enemy e = EnemyList[i];
                 e.Move(map);
-                e.updateRect(map);
                 e.SetState(map);
                 if (e.state == EnemyState.DEAD)
                 {

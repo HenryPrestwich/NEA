@@ -47,7 +47,7 @@ namespace mono.Entities
 
         public void SetPath(Map map)
         {
-            path = AStar.ASTAR(this.Position, map);
+            path = AStar.ASTAR(this, map);
         }
 
         public override void Move(Map map)
