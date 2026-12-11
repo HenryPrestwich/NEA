@@ -6,13 +6,18 @@ namespace mono.Entities
 {
     public class Player : Character
     {
-        public double DashCool { get; set; }
+        private int iframes;
+        public int IFrames { 
+            get; 
+            set;
+        }
+
         public bool Dead { get; private set; } = false;
 
         public Player(Vector2 position, CharacterData data, Map map) :
                  base(position, data, map)
         {
-            this.DashCool = 120;
+            
 
 
 
@@ -108,7 +113,7 @@ namespace mono.Entities
             return translation;
         }
 
-        public bool Collides(Vector2 translation, Map map)
+        public override bool Collides(Vector2 translation, Map map)
         {
             Vector2 newPosition = this.Position + translation;
             Rectangle R = RectCalc(newPosition, Size);
@@ -177,14 +182,16 @@ namespace mono.Entities
         }
 
 
-        public override void DamageEntity(int damage, Vector2 p)
+        public override void DamageEntity(int damage, Vector2 p, Map map)
         {
             HP -= damage;
 
             Vector2 knockback = CalcMove(p);
             knockback.Rotate((float)Math.PI);
-
-            this.Position += knockback;
+            if (Collides(knockback, map) == false)
+            {
+                this.Position += knockback;
+            }
 
             if (HP <= 0)
             {

@@ -77,7 +77,7 @@ namespace mono.Entities
             }
         }
         
-        public bool Collides(Vector2 translation, Map map)
+        public override bool Collides(Vector2 translation, Map map)
         {
             Vector2 newPosition = this.Position + translation;
             Rectangle R = RectCalc(newPosition, Size);
@@ -89,7 +89,7 @@ namespace mono.Entities
 
             if (R.Intersects(CM.Player.Rectangle))
             {
-                CM.Player.DamageEntity(Damage, Position);
+                CM.Player.DamageEntity(Damage, Position, map);
                 return true;
             }
 
@@ -149,14 +149,17 @@ namespace mono.Entities
 
         }
 
-        public override void DamageEntity(int damage, Vector2 p)
+        public override void DamageEntity(int damage, Vector2 p, Map map)
         {
             HP -= damage;
 
             Vector2 knockback = CalcMove(p);
             knockback.Rotate((float)Math.PI);
 
-            this.Position += knockback;
+            if (Collides(knockback, map) == false)
+            {
+                this.Position += knockback;
+            }
 
             if (HP <= 0)
             {

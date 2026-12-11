@@ -174,9 +174,10 @@ namespace mono.Entities
         }
 
         public abstract void Move(Map map);
+        public abstract bool Collides(Vector2 translation, Map map);
 
         public abstract void Attack();
-        public abstract void DamageEntity(int damage, Vector2 position);
+        public abstract void DamageEntity(int damage, Vector2 position, Map map);
 
         public void DrawRect(SpriteBatch spriteBatch)
         {
