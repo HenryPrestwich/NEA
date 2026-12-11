@@ -142,6 +142,36 @@ namespace mono.Entities
 
            
         }
+        public Vector2 CalcMove(Vector2 nextPosition)
+        {
+            Vector2 transformation = new Vector2(0, 0);
+
+            if (nextPosition.X < this.Position.X)
+            {
+                transformation.X -= 1;
+            }
+            if (nextPosition.X > this.Position.X)
+            {
+                transformation.X += 1;
+            }
+            if (nextPosition.Y < this.Position.Y)
+            {
+                transformation.Y -= 1;
+            }
+            if (nextPosition.Y > this.Position.Y)
+            {
+                transformation.Y += 1;
+            }
+            if (transformation != Vector2.Zero)
+            {
+                transformation.Normalize();
+            }
+            transformation = transformation * Speed;
+
+            return transformation;
+
+
+        }
 
         public abstract void Move(Map map);
 

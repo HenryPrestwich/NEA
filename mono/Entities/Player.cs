@@ -180,6 +180,12 @@ namespace mono.Entities
         public override void DamageEntity(int damage, Vector2 p)
         {
             HP -= damage;
+
+            Vector2 knockback = CalcMove(p);
+            knockback.Rotate((float)Math.PI);
+
+            this.Position += knockback;
+
             if (HP <= 0)
             {
                 Dead = true;
