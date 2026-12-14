@@ -208,28 +208,4 @@ namespace mono.Entities
 
         Marvin
     }
-
-
-
-
-    public class Item
-    {
-        public int Position { get; set; }
-
-
-        public Item()
-        {
-
-        }
-    }
-
-    public class Chest
-    {
-        public int Position { get; set; }
-
-        public Chest()
-        {
-
-        }
-    }
 }
