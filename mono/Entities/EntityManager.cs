@@ -222,4 +222,14 @@ namespace mono.Entities
 
         }
     }
+
+    public class Chest
+    {
+        public int Position { get; set; }
+
+        public Chest()
+        {
+
+        }
+    }
 }
