@@ -467,6 +467,9 @@ namespace mono
                     int type = rand.Next(0, 2);
                     CM.CreateEnemy(this.Position, (CharacterType)type, map);
                     break;
+                case SpawnType.boss:
+                    CM.CreateEnemy(this.Position, CharacterType.Boss, map);
+                    break;
             }
         }
 
@@ -547,6 +550,9 @@ namespace mono
                     {
                         RoomNodes[RoomNodes.Count / Spawns * i].SpawnType = SpawnType.enemy;
                     }
+                    break;
+                case RoomType.Boss:
+                    RoomNodes[RoomNodes.Count / 2].SpawnType = SpawnType.boss;
                     break;
             }
         }
