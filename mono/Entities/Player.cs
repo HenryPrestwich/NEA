@@ -1,16 +1,33 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using System;
+using YamlDotNet.Core.Tokens;
 
 namespace mono.Entities
 {
     public class Player : Character
     {
-        private int iframes;
-        public int IFrames { 
-            get; 
-            set;
+        public int MaxIFrames { private get; set; }
+        private int iFrames;
+        public int IFrames {
+            get
+            {
+                return iFrames;
+            }
+            set
+            {
+                if (iFrames <= 0)
+                {
+                    iFrames = MaxIFrames;
+                }
+                else
+                {
+                    iFrames -= 1;
+                }
+            }
         }
+
+        public int Coins { get; set; }
 
         public bool Dead { get; private set; } = false;
 
@@ -22,7 +39,7 @@ namespace mono.Entities
 
 
 
-
+            
         }
 
         public override void Move(Map map)
