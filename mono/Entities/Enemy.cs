@@ -161,6 +161,11 @@ namespace mono.Entities
                 this.Position += knockback;
             }
 
+
+            if (state == EnemyState.IDLE)
+            {
+                this.state = EnemyState.CHASE;
+            }
             if (HP <= 0)
             {
                 state = EnemyState.DEAD;
