@@ -42,5 +42,6 @@ namespace mono
         public int AttackSpeed { get; set; }
         public int ProjectileSpeed { get; set; }
         public int Vision { get; set; }
+        public int MaxIFrames { get; set; }
     }
 }

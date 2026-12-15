@@ -8,7 +8,8 @@
     "Damage": 20,
     "AttackSpeed": 30,
     "ProjectileSpeed": 0,
-    "Vision": 10
+    "Vision": 10,
+    "MaxIFrames":  50
   },
   {
     "Name": "Cheese",
@@ -19,7 +20,8 @@
     "Damage": 20,
     "AttackSpeed": 30,
     "ProjectileSpeed": 0,
-    "Vision": 12
+    "Vision": 12,
+    "MaxIFrames": 50
   },
   {
     "Name": "Bat",
@@ -30,7 +32,8 @@
     "Damage": 2000,
     "AttackSpeed": 30,
     "ProjectileSpeed": 0,
-    "Vision": 12
+    "Vision": 12,
+    "MaxIFrames": 50
   },
   {
     "Name": "Boss",
@@ -41,7 +44,8 @@
     "Damage": 20,
     "AttackSpeed": 30,
     "ProjectileSpeed": 0,
-    "Vision": 10
+    "Vision": 10,
+    "MaxIFrames": 50
   },
   {
     "Name": "Marvin",
@@ -51,6 +55,7 @@
     "Range": 50,
     "Damage": 20,
     "AttackSpeed": 25,
-    "ProjectileSpeed": 8
+    "ProjectileSpeed": 8,
+    "MaxIFrames": 50
   }
 ]

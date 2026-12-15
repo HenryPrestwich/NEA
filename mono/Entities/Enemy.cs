@@ -151,24 +151,28 @@ namespace mono.Entities
 
         public override void DamageEntity(int damage, Vector2 p, Map map)
         {
-            HP -= damage;
-
-            Vector2 knockback = CalcMove(p);
-            knockback.Rotate((float)Math.PI);
-
-            if (Collides(knockback, map) == false)
+            if (IFrames == 0)
             {
-                this.Position += knockback;
-            }
+                HP -= damage;
+                IFrames = MaxIFrames;
+
+                Vector2 knockback = CalcMove(p);
+                knockback.Rotate((float)Math.PI);
+
+                if (Collides(knockback, map) == false)
+                {
+                    this.Position += knockback;
+                }
 
 
-            if (state == EnemyState.IDLE)
-            {
-                this.state = EnemyState.CHASE;
-            }
-            if (HP <= 0)
-            {
-                state = EnemyState.DEAD;
+                if (state == EnemyState.IDLE)
+                {
+                    this.state = EnemyState.CHASE;
+                }
+                if (HP <= 0)
+                {
+                    state = EnemyState.DEAD;
+                }
             }
         }
     }

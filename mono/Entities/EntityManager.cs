@@ -48,7 +48,7 @@ namespace mono.Entities
                 }
             }
 
-
+            Player.SetIFrames();
             Player.Move(map);
             Player.Attack();
         }
@@ -85,6 +85,17 @@ namespace mono.Entities
         public int AttackCooldown { get; set; }
         public int ProjectileSpeed { get; set; }
 
+        protected int MaxIFrames;
+        public int IFrames { get; protected set; }
+
+        public void SetIFrames()
+        {
+            if (IFrames > 0)
+            {
+                IFrames -= 1;
+            }
+        }
+
         public Dictionary<CharacterEffect, bool> Effects { get; set; }
 
 
@@ -98,6 +109,8 @@ namespace mono.Entities
             this.Damage = data.Damage;
             this.AttackSpeed = data.AttackSpeed;
             this.ProjectileSpeed = data.ProjectileSpeed;
+            this.MaxIFrames = data.MaxIFrames;
+            this.IFrames = 0; 
 
             AttackCooldown = data.AttackSpeed;
 

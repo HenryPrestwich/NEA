@@ -7,25 +7,7 @@ namespace mono.Entities
 {
     public class Player : Character
     {
-        public int MaxIFrames { private get; set; }
-        private int iFrames;
-        public int IFrames {
-            get
-            {
-                return iFrames;
-            }
-            set
-            {
-                if (iFrames <= 0)
-                {
-                    iFrames = MaxIFrames;
-                }
-                else
-                {
-                    iFrames -= 1;
-                }
-            }
-        }
+        
 
         public int Coins { get; set; }
 
@@ -201,18 +183,22 @@ namespace mono.Entities
 
         public override void DamageEntity(int damage, Vector2 p, Map map)
         {
-            HP -= damage;
-
-            Vector2 knockback = CalcMove(p);
-            knockback.Rotate((float)Math.PI);
-            if (Collides(knockback, map) == false)
+            if (IFrames == 0)
             {
-                this.Position += knockback;
-            }
+                HP -= damage;
+                IFrames = MaxIFrames;
 
-            if (HP <= 0)
-            {
-                Dead = true;
+                Vector2 knockback = CalcMove(p);
+                knockback.Rotate((float)Math.PI);
+                if (Collides(knockback, map) == false)
+                {
+                    this.Position += knockback;
+                }
+
+                if (HP <= 0)
+                {
+                    Dead = true;
+                }
             }
         }
     }
