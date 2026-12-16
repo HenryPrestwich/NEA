@@ -92,8 +92,9 @@ namespace mono.Entities
 
         public Character(Vector2 position, CharacterData data, Map map)
         {
+            
             this.Position = position;
-            this.Stats = data; 
+            this.Stats =  new CharacterData()          data; 
             this.HP = Stats.MaxHP;
             this.IFrames = 0;
             this.SurroundingNodes = new List<Node>();

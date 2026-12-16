@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -55,6 +56,33 @@ namespace mono
         public int ProjectileSpeed { get; set; }
         public int Vision { get; set; }
         public int MaxIFrames { get; set; }
-        public Dictionary<CharacterEffect, bool> Effects { get; set; } = new Dictionary<CharacterEffect, bool>();
+        public Dictionary<CharacterEffect, bool> Effects { get; set; } = new Dictionary<CharacterEffect, bool>()
+        public CharacterData()
+        {
+
+        }
+
+        public CharacterData DeepCopy()
+        {
+            CharacterData newCharacterData = (CharacterData)MemberwiseClone();
+            newCharacterData.Name = Name;
+            newCharacterData.Texture = Texture;
+            newCharacterData.Speed = speed;
+            newCharacterData.MaxHP = MaxHP;
+            newCharacterData.Range = Range;
+            newCharacterData.Damage = Damage;
+            newCharacterData.AttackSpeed = AttackSpeed;
+            newCharacterData.ProjectileSpeed = ProjectileSpeed;
+            newCharacterData.Vision = Vision;
+            newCharacterData.MaxIFrames = MaxIFrames;
+            newCharacterData.Effects = Effects; // issues with passing dict
+
+            return newCharacterData;
+        }
+
+        /*   public CharacterData DeepCopy()
+           {
+               return new Character()
+           }*/
     }
 }
