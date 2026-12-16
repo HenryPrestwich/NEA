@@ -35,7 +35,19 @@ namespace mono
     {
         public CharacterType Name { get; set; }
         public string Texture { get; set; }
-        public int Speed { get; set; }
+        private int speed;
+        public int Speed
+        {
+            get
+            {
+                if (this.Effects[CharacterEffect.Slow] == true)
+                {
+                    return ((int)(this.speed * 0.8));
+                }
+                return this.speed;
+            }
+            set => speed = value;
+        }
         public int MaxHP { get; set; }
         public int Range { get; set; }
         public int Damage { get; set; }
@@ -43,5 +55,6 @@ namespace mono
         public int ProjectileSpeed { get; set; }
         public int Vision { get; set; }
         public int MaxIFrames { get; set; }
+        public Dictionary<CharacterEffect, bool> Effects { get; set; } = new Dictionary<CharacterEffect, bool>();
     }
 }

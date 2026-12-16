@@ -9,6 +9,7 @@ namespace mono.Entities
     {
         public static List<Enemy> EnemyList { get; private set; } = new List<Enemy>();
         public static Player Player { get; private set; }
+        public static List<Chest> chests { get; private set; } = new List<Chest>();
 
 
         public static void CreatePlayer(Vector2 position, CharacterType playerType, Map map)
@@ -24,6 +25,11 @@ namespace mono.Entities
             EnemyList.Add(new Enemy(position, DM.GetData(enemyType), map));
         }
 
+        public static void AddChest()
+        {
+            chests.Add(new Chest());
+        }
+
         public static void DrawCharacters(SpriteBatch spritebatch)
         {
             Player.Draw(spritebatch);
@@ -31,17 +37,22 @@ namespace mono.Entities
             {
                 enemy.Draw(spritebatch);
             }
+            foreach (Chest chest in chests)
+            {
+
+            }
         }
 
         public static void UpdateCharacters(int gameClock, Map map)
         {
-            
+
 
             for (int i = 0; i < EnemyList.Count; i++)
             {
                 Enemy e = EnemyList[i];
                 e.Move(map);
                 e.SetState(map);
+                e.SetIFrames();
                 if (e.state == EnemyState.DEAD)
                 {
                     EnemyList.Remove(e);
@@ -64,28 +75,9 @@ namespace mono.Entities
         public Rectangle Rectangle { get; set; }
         public List<Node> SurroundingNodes { get; set; }
 
-        private int speed;
-        public int Speed 
-        { 
-            get 
-            {
-                if (this.Effects[CharacterEffect.Slow] == true)
-                {
-                    return ((int)(this.speed * 0.8));
-                }
-                return this.speed;
-            }
-            set => speed = value;
-        } 
+        public CharacterData Stats { get; set; }
         public int HP { get; set; }
-        public int MaxHP { get; set; }
-        public int Range { get; set; }
-        public int Damage { get; set; }
-        public int AttackSpeed { get; set; }
         public int AttackCooldown { get; set; }
-        public int ProjectileSpeed { get; set; }
-
-        protected int MaxIFrames;
         public int IFrames { get; protected set; }
 
         public void SetIFrames()
@@ -96,39 +88,29 @@ namespace mono.Entities
             }
         }
 
-        public Dictionary<CharacterEffect, bool> Effects { get; set; }
 
 
         public Character(Vector2 position, CharacterData data, Map map)
         {
             this.Position = position;
-            this.Speed = data.Speed;
-            this.MaxHP = data.MaxHP;
-            this.HP = MaxHP;
-            this.Range = data.Range;
-            this.Damage = data.Damage;
-            this.AttackSpeed = data.AttackSpeed;
-            this.ProjectileSpeed = data.ProjectileSpeed;
-            this.MaxIFrames = data.MaxIFrames;
-            this.IFrames = 0; 
-
-            AttackCooldown = data.AttackSpeed;
-
+            this.Stats = data; 
+            this.HP = Stats.MaxHP;
+            this.IFrames = 0;
             this.SurroundingNodes = new List<Node>();
 
             this.Texture = TM.GetTexture(data.Texture);
             this.Centre = new Vector2(Texture.Width / 2, Texture.Height / 2);
             this.Size = new Vector2(Texture.Width, Texture.Height);
 
-            Effects = new Dictionary<CharacterEffect, bool>();
+            
             for (int i = 0; i < (int)CharacterEffect.count; i++)
             {
-                Effects.Add((CharacterEffect)i, false);
+                Stats.Effects.Add((CharacterEffect)i, false);
             }
 
             updateRect(map);
         }
-        public  void Draw(SpriteBatch spriteBatch)
+        public void Draw(SpriteBatch spriteBatch)
         {
             spriteBatch.Draw(Texture, Position, null, Color.White, 0f, Centre, 1f, SpriteEffects.None, Layers.Entity);
         }
@@ -147,7 +129,7 @@ namespace mono.Entities
             Rectangle rect = new Rectangle((int)Math.Ceiling(position.X - size.X / 2), (int)Math.Ceiling(position.Y - size.Y / 2), (int)Math.Ceiling(size.X), (int)Math.Ceiling(size.Y));
             return rect;
 
-           
+
         }
         public Vector2 CalcMove(Vector2 nextPosition)
         {
@@ -173,7 +155,7 @@ namespace mono.Entities
             {
                 transformation.Normalize();
             }
-            transformation = transformation * Speed;
+            transformation = transformation * Stats.Speed;
 
             return transformation;
 
@@ -200,6 +182,7 @@ namespace mono.Entities
         }
     }
 
+    
 
     public enum CharacterEffect
     {
@@ -207,8 +190,8 @@ namespace mono.Entities
         Fire,
         Trap,
 
-        
-        
+
+
         count
     }
 

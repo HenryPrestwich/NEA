@@ -9,7 +9,7 @@
     "AttackSpeed": 30,
     "ProjectileSpeed": 0,
     "Vision": 10,
-    "MaxIFrames":  50
+    "MaxIFrames":  10
   },
   {
     "Name": "Cheese",
@@ -21,7 +21,7 @@
     "AttackSpeed": 30,
     "ProjectileSpeed": 0,
     "Vision": 12,
-    "MaxIFrames": 50
+    "MaxIFrames": 10
   },
   {
     "Name": "Bat",
@@ -33,7 +33,7 @@
     "AttackSpeed": 30,
     "ProjectileSpeed": 0,
     "Vision": 12,
-    "MaxIFrames": 50
+    "MaxIFrames": 10
   },
   {
     "Name": "Boss",
@@ -45,7 +45,7 @@
     "AttackSpeed": 30,
     "ProjectileSpeed": 0,
     "Vision": 10,
-    "MaxIFrames": 50
+    "MaxIFrames": 10
   },
   {
     "Name": "Marvin",

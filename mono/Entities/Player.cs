@@ -1,29 +1,41 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using System;
+using System.Collections.Generic;
 using YamlDotNet.Core.Tokens;
 
 namespace mono.Entities
 {
     public class Player : Character
     {
-        
+
+        public CharacterData ModifiedStats { get; set; }
+
+        public List<StatModifier> StatModifiers { get; set; }
 
         public int Coins { get; set; }
 
         public bool Dead { get; private set; } = false;
+        public List<Item> Items { get; set; }
+        
 
         public Player(Vector2 position, CharacterData data, Map map) :
                  base(position, data, map)
         {
-            
-
+            ModifiedStats = Stats;
+            StatModifiers = new List<StatModifier>();
 
 
 
             
         }
+        public void ApplyItemEffects()
+        {
+            foreach (var item in Items)
+            {
 
+            }
+        }
         public override void Move(Map map)
         {
             Vector2 translation = CalcMove();
@@ -54,11 +66,11 @@ namespace mono.Entities
             updateRect(map);
             if (this.SurroundingNodes[0].TileType == TileType.water)
             {
-                Effects[CharacterEffect.Slow] = true;
+                ModifiedStats.Effects[CharacterEffect.Slow] = true;
             }
             if (this.SurroundingNodes[0].TileType == TileType.floor)
             {
-                Effects[CharacterEffect.Slow] = false;
+                ModifiedStats.Effects[CharacterEffect.Slow] = false;
             }
         }
 
@@ -107,7 +119,7 @@ namespace mono.Entities
             {
                 translation.Normalize();
             }
-            translation = translation * Speed;
+            translation = translation * ModifiedStats.Speed;
 
             return translation;
         }
@@ -144,6 +156,10 @@ namespace mono.Entities
                 }
             }
 
+            //Chest collision
+
+
+
 
 
             return false;
@@ -155,23 +171,23 @@ namespace mono.Entities
             {
                 if (IM.KeyDown(Keys.Down))
                 {
-                    PM.AddProjectile(Position, Damage, 1, 0, ProjectileSpeed, Range, Owner.player);
-                    this.AttackCooldown = AttackSpeed;
+                    PM.AddProjectile(Position, ModifiedStats.Damage, 1, 0, ModifiedStats.ProjectileSpeed, ModifiedStats.Range, Owner.player);
+                    this.AttackCooldown = ModifiedStats.AttackSpeed;
                 }
                 else if (IM.KeyDown(Keys.Up))
                 {
-                    PM.AddProjectile(Position, Damage, 1, 0, -ProjectileSpeed, Range, Owner.player);
-                    this.AttackCooldown = AttackSpeed;
+                    PM.AddProjectile(Position, ModifiedStats.Damage, 1, 0, -ModifiedStats.ProjectileSpeed, ModifiedStats.Range, Owner.player);
+                    this.AttackCooldown = ModifiedStats.AttackSpeed;
                 }
                 else if (IM.KeyDown(Keys.Left))
                 {
-                    PM.AddProjectile(Position, Damage, 1, -ProjectileSpeed, 0, Range, Owner.player);
-                    this.AttackCooldown = AttackSpeed;
+                    PM.AddProjectile(Position, ModifiedStats.Damage, 1, -ModifiedStats.ProjectileSpeed, 0, ModifiedStats.Range, Owner.player);
+                    this.AttackCooldown = ModifiedStats.AttackSpeed;
                 }
                 else if (IM.KeyDown(Keys.Right))
                 {
-                    PM.AddProjectile(Position, Damage, 1, ProjectileSpeed, 0, Range, Owner.player);
-                    this.AttackCooldown = AttackSpeed;
+                    PM.AddProjectile(Position, ModifiedStats.Damage, 1, ModifiedStats.ProjectileSpeed, 0, ModifiedStats.Range, Owner.player);
+                    this.AttackCooldown = ModifiedStats.AttackSpeed;
                 }
             }
             else
@@ -186,7 +202,7 @@ namespace mono.Entities
             if (IFrames == 0)
             {
                 HP -= damage;
-                IFrames = MaxIFrames;
+                IFrames = ModifiedStats.MaxIFrames;
 
                 Vector2 knockback = CalcMove(p);
                 knockback.Rotate((float)Math.PI);
@@ -201,5 +217,11 @@ namespace mono.Entities
                 }
             }
         }
+    }
+
+
+    public class StatModifier
+    {
+
     }
 }

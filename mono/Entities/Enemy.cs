@@ -34,7 +34,7 @@ namespace mono.Entities
                     break;
                 case EnemyState.CHASE:
                     SetPath(map);
-                    if (path != null && DistToNode(SurroundingNodes[0], CM.Player.SurroundingNodes[0]) < Range)
+                    if (path != null && DistToNode(SurroundingNodes[0], CM.Player.SurroundingNodes[0]) < Stats.Range)
                     {
                         //this.state = EnemyState.ATTACK;
                     }
@@ -89,7 +89,7 @@ namespace mono.Entities
 
             if (R.Intersects(CM.Player.Rectangle))
             {
-                CM.Player.DamageEntity(Damage, Position, map);
+                CM.Player.DamageEntity(Stats.Damage, Position, map);
                 return true;
             }
 
@@ -154,7 +154,7 @@ namespace mono.Entities
             if (IFrames == 0)
             {
                 HP -= damage;
-                IFrames = MaxIFrames;
+                IFrames = Stats.MaxIFrames;
 
                 Vector2 knockback = CalcMove(p);
                 knockback.Rotate((float)Math.PI);
