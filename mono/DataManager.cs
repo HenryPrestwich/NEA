@@ -56,7 +56,7 @@ namespace mono
         public int ProjectileSpeed { get; set; }
         public int Vision { get; set; }
         public int MaxIFrames { get; set; }
-        public Dictionary<CharacterEffect, bool> Effects { get; set; } = new Dictionary<CharacterEffect, bool>()
+        public Dictionary<CharacterEffect, bool> Effects { get; set; } = new Dictionary<CharacterEffect, bool>();
         public CharacterData()
         {
 
@@ -75,7 +75,7 @@ namespace mono
             newCharacterData.ProjectileSpeed = ProjectileSpeed;
             newCharacterData.Vision = Vision;
             newCharacterData.MaxIFrames = MaxIFrames;
-            newCharacterData.Effects = Effects; // issues with passing dict
+            newCharacterData.Effects = Effects.ToDictionary();
 
             return newCharacterData;
         }

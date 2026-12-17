@@ -94,7 +94,7 @@ namespace mono.Entities
         {
             
             this.Position = position;
-            this.Stats =  new CharacterData()          data; 
+            this.Stats =  data.DeepCopy();
             this.HP = Stats.MaxHP;
             this.IFrames = 0;
             this.SurroundingNodes = new List<Node>();
