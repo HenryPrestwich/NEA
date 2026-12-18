@@ -40,4 +40,29 @@ namespace mono.Entities
         }
 
     }
+
+    public class StatModifier
+    {
+        public Stats Stat {  get; set; }
+        public char ModifyType { get; set; }
+        public int Modification { get; set; }
+
+        public StatModifier()
+        {
+
+        }
+    }
+
+
+    public enum Stats
+    {
+        Speed = 0,
+        MaxHP,
+        Range,
+        Damage,
+        AttackSpeed,
+        ProjectileSpeed,
+        Vision,
+        MaxIFrames
+    }
 }

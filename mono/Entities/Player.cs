@@ -25,7 +25,8 @@ namespace mono.Entities
             ModifiedStats = Stats;
             StatModifiers = new List<StatModifier>();
 
-           
+
+
             
         }
         public void ApplyItemEffects()
@@ -216,11 +217,5 @@ namespace mono.Entities
                 }
             }
         }
-    }
-
-
-    public class StatModifier
-    {
-
     }
 }
